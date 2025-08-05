@@ -1,20 +1,21 @@
 import { DataSource, DataSourceOptions } from 'typeorm';
-import { config } from 'dotenv';
-
-config();
+import * as dotenv from 'dotenv';
+dotenv.config();
 
 export const dataSourceOptions: DataSourceOptions = {
   type: 'postgres',
-  host: process.env.DB_HOST,
+  host: process.env.DD_HOST || '127.0.0.1',
   port: Number(process.env.DB_PORT),
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
+  database: process.env.DB_DATABASE,
   entities: ['dist/**/*.entity{.ts,.js}'],
   migrations: ['dist/db/migrations/*{.ts,.js}'],
-  synchronize: true,
   logging: false,
+  synchronize: true,
 };
 
 const dataSource = new DataSource(dataSourceOptions);
 void dataSource.initialize();
+
 export default dataSource;

@@ -31,4 +31,11 @@ export class CreateAppointmentDto {
   })
   @IsDateString()
   appointmentTime: string;
+
+  @ApiProperty({
+    example: '1',
+    description: 'Unique number',
+  })
+  @IsNotEmpty()
+  centerId: number;
 }

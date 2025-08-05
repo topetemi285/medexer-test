@@ -5,15 +5,13 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { UsersModule } from './users/users.module';
-import { dataSourceOptions } from 'db/data-source';
 import { KycModule } from './kyc/kyc.module';
 import { CurrentUserMiddleware } from 'utils/middlewares/current-user.middleware';
-import { ExampleController } from './example/example.controller';
-import { ExampleModule } from './example/example.module';
-// import { ExampleController } from './example/example.controller';
 import { MailService } from './mail/mail.service';
 import { AppointmentModule } from './appointment/appointment.module';
 import { MailModule } from './mail/mail.module';
+import { DonationCenterModule } from './donation-center/donation-center.module';
+import { dataSourceOptions } from 'db/data-source';
 
 @Module({
   imports: [
@@ -24,11 +22,11 @@ import { MailModule } from './mail/mail.module';
     }),
     UsersModule,
     KycModule,
-    ExampleModule,
     AppointmentModule,
     MailModule,
+    DonationCenterModule,
   ],
-  controllers: [ExampleController],
+  controllers: [],
   providers: [MailService],
 })
 export class AppModule {

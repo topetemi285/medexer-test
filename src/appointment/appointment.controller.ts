@@ -18,18 +18,22 @@ import {
   ApiBearerAuth,
   ApiCreatedResponse,
   ApiOperation,
+  ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
 import { AppointmentEntity } from './entities/appointment.entity';
 import { CurrentUser } from 'utils/decorators/current-user.decorator';
 import { UserEntity } from 'src/users/entities/user.entity';
 import { AuthenticationGuard } from 'utils/guards/authentication.guards';
+import { DonationCenterEntity } from 'src/donation-center/entities/donation-center.entity';
+import { AcceptAppointmentDto } from './dto/accept-appointment.dto';
 
 @ApiTags('appointment')
 @ApiBearerAuth('access-token')
 @Controller('appointment')
 export class AppointmentController {
   constructor(private readonly appointmentService: AppointmentService) {}
+
   @UseGuards(AuthenticationGuard)
   @Post('create-appointment')
   @HttpCode(HttpStatus.CREATED)
@@ -48,6 +52,24 @@ export class AppointmentController {
     );
   }
 
+  @UseGuards(AuthenticationGuard)
+  @Patch('accept-appointment/accept')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Accept an appointment' })
+  @ApiResponse({
+    status: HttpStatus.OK,
+    description: 'Appointment accepted successfully',
+    type: AppointmentEntity,
+  })
+  acceptAppointment(
+    @Body() acceptDto: AcceptAppointmentDto,
+    @CurrentUser() center: DonationCenterEntity,
+  ) {
+    return this.appointmentService.acceptAppointment(
+      acceptDto.appointmentId,
+      center.id,
+    );
+  }
   @Get()
   findAll() {
     return this.appointmentService.findAll();

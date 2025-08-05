@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { UsersController } from './users.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -7,10 +7,12 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TokenEntity } from './entities/token.entity';
 import { MailModule } from 'src/mail/mail.module';
+import { DonationCenterModule } from 'src/donation-center/donation-center.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([UserEntity, TokenEntity]),
+    forwardRef(() => DonationCenterModule),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

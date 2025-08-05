@@ -29,11 +29,15 @@ import { AuthorizationGuard } from 'utils/guards/authorization.guard';
 import { Roles } from 'utils/common/user-roles.enum';
 import { ForgotPasswordDto } from './dto/forget-password.dto';
 import { PasswordDto } from './dto/password.dto';
+import { DonationCenterService } from 'src/donation-center/donation-center.service';
 
 @ApiTags('users')
 @Controller('users')
 export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly donorCenterService: DonationCenterService,
+  ) {}
 
   @Post('signup')
   @HttpCode(HttpStatus.CREATED)
@@ -56,17 +60,6 @@ export class UsersController {
     return this.usersService.signIn(userSignInDto);
   }
 
-  @UseGuards(AuthenticationGuard, AuthorizationGuard([Roles.ADMIN]))
-  @Get('users-location')
-  @ApiOkResponse({ description: 'Returns all user locations' })
-  getUserLocations() {
-    return this.usersService.getAllUserLocations();
-  }
-  @ApiOkResponse({ description: 'Returns all users' })
-  @Get('all')
-  findAll() {
-    return this.usersService.findAll();
-  }
   @ApiOkResponse({ description: 'Forgot-password is successful' })
   @Post('forgot-password')
   forgotPasswordController(@Body() forgotPasswordDto: ForgotPasswordDto) {
@@ -81,6 +74,7 @@ export class UsersController {
   verifyOtpTokenController(@Query('token') token: string) {
     return this.usersService.verifyForgotPasswordToken(token);
   }
+
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Reset password with valid OTP token' })
   @ApiResponse({ status: 200, description: 'Password reset successful' })
@@ -104,10 +98,29 @@ export class UsersController {
 
     return result;
   }
+
   @UseGuards(AuthenticationGuard)
   @Get('me')
   getProfile(@CurrentUser() CurrentUser: UserEntity) {
     return CurrentUser;
+  }
+
+  @UseGuards(AuthenticationGuard, AuthorizationGuard([Roles.ADMIN]))
+  @Get('users-location')
+  @ApiOkResponse({ description: 'Returns all user locations' })
+  getUserLocations() {
+    return this.usersService.getAllUserLocations();
+  }
+
+  @ApiOkResponse({ description: 'Returns all users' })
+  @Get('all')
+  findAll() {
+    return this.usersService.findAll();
+  }
+
+  @Get('all-donation-center')
+  getAllDonationCenter() {
+    return this.donorCenterService.findAllDonationCenterLocation();
   }
 
   @Get(':id')

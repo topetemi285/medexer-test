@@ -31,7 +31,7 @@ export class MailService {
       html,
     });
 
-    console.log('Message sent: %s', info.Message);
+    console.log('Message sent: %s', info.message);
     return info;
   }
 }

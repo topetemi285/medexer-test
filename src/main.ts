@@ -10,8 +10,6 @@ async function bootstrap() {
   //CONFIGURE SWAGGER HERE
   const config = new DocumentBuilder()
     .setTitle('MEDEXER API')
-    .setDescription('API DOCUMENTATION FOR MEDEXER')
-    .setVersion('1.0')
     .addBearerAuth(
       {
         type: 'http',
@@ -22,6 +20,18 @@ async function bootstrap() {
       },
       'access-token',
     )
+    .setDescription('API DOCUMENTATION FOR MEDEXER')
+    .setVersion('1.0')
+    // .addBearerAuth(
+    //   {
+    //     type: 'http',
+    //     scheme: 'bearer',
+    //     bearerFormat: 'JWT',
+    //     name: 'Authorization',
+    //     in: 'header',
+    //   },
+    //   'access-token',
+    // )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

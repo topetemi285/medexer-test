@@ -1,4 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { DonationCenterEntity } from 'src/donation-center/entities/donation-center.entity';
 import { UserEntity } from 'src/users/entities/user.entity';
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
@@ -36,7 +37,15 @@ export class AppointmentEntity {
   @Column({ type: 'timestamp' })
   appointmentTime: Date;
 
+  @ApiProperty({ default: 'PENDING', description: 'Status of the appointment' })
+  @Column({ default: 'PENDING' })
+  status: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+
   @ApiProperty({ type: () => UserEntity })
   @ManyToOne(() => UserEntity, (user) => user.appointment)
   user: UserEntity;
+
+  @ApiProperty({ type: () => DonationCenterEntity })
+  @ManyToOne(() => DonationCenterEntity, (center) => center.appointment)
+  center: DonationCenterEntity;
 }

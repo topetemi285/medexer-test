@@ -21,6 +21,7 @@ import { ForgotPasswordDto } from './dto/forget-password.dto';
 import { generateToken } from 'utils/otp.generator';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { MailService } from 'src/mail/mail.service';
+import { Roles } from 'utils/common/user-roles.enum';
 
 @Injectable()
 export class UsersService {
@@ -104,6 +105,7 @@ export class UsersService {
       const payload = {
         id: userExist.id,
         email: userExist.email,
+        role: userExist.role.includes(Roles.USER) ? 'USER' : 'CENTER',
       };
       console.log('[USER-LOGIN - SUCCESSFUL]');
 
@@ -111,7 +113,7 @@ export class UsersService {
         expiresIn: '30d',
         secret: process.env.ACCESS_TOKEN_SECRET_KEY,
       });
-      const accessToken = `Bearer ${token}`;
+      const accessToken = `${token}`;
 
       const refreshToken = this.jwtService.sign(
         {
@@ -255,3 +257,7 @@ export class UsersService {
     return await this.userRepository.findOneBy({ email });
   }
 }
+
+// eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+//   .eyJpZCI6IjMiLCJlbWFpbCI6ImRvbm9yMUBnbWFpbC5jb20iLCJyb2xlIjoiVVNFUiIsImlhdCI6MTc1Mzk3Mjg0MiwiZXhwIjoxNzU2NTY0ODQyfQ
+//   .pkvr5TpWP0nQxxgXtf6XJV57pcFHNZq0oFvDdBT1z28;
