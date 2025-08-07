@@ -1,7 +1,14 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { DonationCenterEntity } from 'src/donation-center/entities/donation-center.entity';
+import { MedicalEntity } from 'src/medical/entities/medical.entity';
 import { UserEntity } from 'src/users/entities/user.entity';
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('appointment')
 export class AppointmentEntity {
@@ -48,4 +55,8 @@ export class AppointmentEntity {
   @ApiProperty({ type: () => DonationCenterEntity })
   @ManyToOne(() => DonationCenterEntity, (center) => center.appointment)
   center: DonationCenterEntity;
+
+  @ApiProperty({ type: () => MedicalEntity, isArray: true })
+  @OneToMany(() => MedicalEntity, (report) => report.appointment)
+  reports: MedicalEntity[];
 }

@@ -12,6 +12,7 @@ import { AppointmentModule } from './appointment/appointment.module';
 import { MailModule } from './mail/mail.module';
 import { DonationCenterModule } from './donation-center/donation-center.module';
 import { dataSourceOptions } from 'db/data-source';
+import { MedicalModule } from './medical/medical.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { dataSourceOptions } from 'db/data-source';
     AppointmentModule,
     MailModule,
     DonationCenterModule,
+    MedicalModule,
   ],
   controllers: [],
   providers: [MailService],

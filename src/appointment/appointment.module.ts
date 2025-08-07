@@ -7,12 +7,14 @@ import { UsersModule } from 'src/users/users.module';
 import { DonationCenterModule } from 'src/donation-center/donation-center.module';
 import { DonationCenterEntity } from 'src/donation-center/entities/donation-center.entity';
 import { MailModule } from 'src/mail/mail.module';
+import { MedicalModule } from 'src/medical/medical.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([AppointmentEntity, DonationCenterEntity]),
     forwardRef(() => UsersModule),
     forwardRef(() => DonationCenterModule),
+    forwardRef(() => MedicalModule),
     MailModule,
   ],
   controllers: [AppointmentController],

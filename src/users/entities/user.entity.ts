@@ -12,6 +12,7 @@ import {
 import { Roles } from 'utils/common/user-roles.enum';
 import { TokenEntity } from './token.entity';
 import { AppointmentEntity } from 'src/appointment/entities/appointment.entity';
+import { MedicalEntity } from 'src/medical/entities/medical.entity';
 
 @Entity('users')
 export class UserEntity {
@@ -92,4 +93,8 @@ export class UserEntity {
   @ApiProperty({ type: () => AppointmentEntity })
   @OneToMany(() => AppointmentEntity, (appointment) => appointment.user)
   appointment: AppointmentEntity[];
+
+  @OneToMany(() => MedicalEntity, (report) => report.user)
+  @ApiProperty({ type: () => MedicalEntity, isArray: true })
+  reports: MedicalEntity[];
 }

@@ -8,11 +8,13 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TokenEntity } from './entities/token.entity';
 import { MailModule } from 'src/mail/mail.module';
 import { DonationCenterModule } from 'src/donation-center/donation-center.module';
+import { MedicalModule } from 'src/medical/medical.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([UserEntity, TokenEntity]),
     forwardRef(() => DonationCenterModule),
+    forwardRef(() => MedicalModule),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
